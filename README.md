@@ -44,7 +44,7 @@ The frozen-model results **provide evidence of transfer across species and antib
 
 | Path | Contents |
 | :--- | :--- |
-| [`notebooks/`](notebooks) | Feature computation + Results §3.1–3.7 (NbBench) |
+| [`notebooks/`](notebooks) | Feature computation + Results §3.1–3.7 (NbBench), plus the §2.3 seed-sensitivity control |
 | [`models/`](models) | `model1_coefficients.csv` (with training means / stds) |
 | [`figures_revision/`](figures_revision) | **Final R1 figure set** — all 6 figures (1-5 + S1) as vector PDF and 350 dpi TIFF, plus every generation script. Use this directory. |
 | [`figures/`](figures) | Original submission figures 1-4 (superseded by `figures_revision/`; retained for history) |
@@ -56,6 +56,8 @@ Inside [`chen_validation/`](chen_validation): a self-contained [Colab notebook](
 ## Reproducing the results
 
 **Primary benchmark** (§3.1–3.7, Tables, Figures 1–4) — run the notebooks in [`notebooks/`](notebooks) in order on the NbBench PolyRx data. All seeds are fixed (`random_state=42`, 500 bootstrap resamples).
+
+**Seed sensitivity** (§2.3) — [`notebooks/08_seed_sensitivity.ipynb`](notebooks/08_seed_sensitivity.ipynb) repeats the forward selection from alternative seed features on both the full 52-feature and CDR-only 39-feature pools. It reuses the data-loading and feature-building cells of `03_feature_climb_full.ipynb` verbatim, and reproduces the published Model 1 (13 features, test AUROC 0.834) and full-pool (7 features, 0.826) results as its baseline arms. Numeric outputs are in [`notebooks/seed_sensitivity_results.json`](notebooks/seed_sensitivity_results.json). Runs on a Colab CPU runtime (~30-45 min).
 
 **External validation** (§3.8, Figure 5) — open [`chen_validation/chen_anarci_validation.ipynb`](chen_validation/chen_anarci_validation.ipynb) in **Google Colab** on a **CPU** runtime and *Run all* (~15 min). This is the canonical notebook: it installs ANARCI via pip, downloads the Chen 2024 data and the checksum-verified Model 1 coefficients (pinned to the release tag), annotates CDRs (IMGT), and reproduces both the parenthetical all-79,999 frozen score and the common held-out test set (n=16,000) on which every Figure 5A,B bar is evaluated.
 
